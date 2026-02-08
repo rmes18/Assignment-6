@@ -7,8 +7,11 @@ class EmployeeNode:
         right (EmployeeNode): The right child node, representing the right subordinate.
     '''
 
-    # Delete this line and implement the class below
-    pass
+    def __init__(self, name):
+        self.name = name
+        self.left = None
+        self.right = None
+
 
 class TeamTree:
     '''
@@ -18,20 +21,73 @@ class TeamTree:
     Methods:
         insert(manager_name, employee_name, side, current_node=None): Inserts a new employee under the specified manager.
         print_tree(node=None, level=0): Prints the tree structure starting from the given node.
-
     '''
-    
-    # Delete this line and implement the class below
-    pass
+
+    def __init__(self):
+        self.root = None
+
+    def insert(self, manager_name, employee_name, side, current_node=None):
+        # If no root exists
+        if self.root is None:
+            print("❌ No team lead exists. Add a root first.")
+            return
+
+        # Start recursion at root
+        if current_node is None:
+            current_node = self.root
+
+        # Found the manager
+        if current_node.name == manager_name:
+            if side == "left":
+                if current_node.left is None:
+                    current_node.left = EmployeeNode(employee_name)
+                    print(f"✅ {employee_name} added to the LEFT of {manager_name}")
+                else:
+                    print("❌ LEFT side already occupied.")
+            elif side == "right":
+                if current_node.right is None:
+                    current_node.right = EmployeeNode(employee_name)
+                    print(f"✅ {employee_name} added to the RIGHT of {manager_name}")
+                else:
+                    print("❌ RIGHT side already occupied.")
+            else:
+                print("❌ Side must be 'left' or 'right'")
+            return
+
+        # Recursively search left and right
+        if current_node.left:
+            self.insert(manager_name, employee_name, side, current_node.left)
+        if current_node.right:
+            self.insert(manager_name, employee_name, side, current_node.right)
+
+    def print_tree(self, node=None, level=0):
+        # Start from root
+        if node is None:
+            if level == 0:
+                node = self.root
+                if node is None:
+                    print("Tree is empty.")
+                    return
+            else:
+                return
+
+        # Print current node
+        print("  " * level + "- " + node.name)
+
+        # Recursively print children
+        self.print_tree(node.left, level + 1)
+        self.print_tree(node.right, level + 1)
+
 
 # Test your code here
-
-
-
-
-
-
-
+# Example quick test (optional)
+# tree = TeamTree()
+# tree.root = EmployeeNode("Jordan")
+# tree.insert("Jordan", "Riley", "left")
+# tree.insert("Jordan", "Taylor", "right")
+# tree.insert("Riley", "Morgan", "left")
+# tree.insert("Riley", "Dana", "right")
+# tree.print_tree()
 
 
 # CLI functionality
