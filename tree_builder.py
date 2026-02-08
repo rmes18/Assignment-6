@@ -126,3 +126,20 @@ def company_directory():
             break
         else:
             print("❌ Invalid option. Try again.")
+"""
+Design Memo
+
+Recursive insertion worked by starting at the root of the tree and checking each node to see if it matched the manager’s name. 
+If the name matched, the program would check the left or right side and add the new employee there if the spot was open. 
+If it didn’t match, the function would call itself again on the left and right child nodes. 
+This kept repeating until the manager was found or the whole tree was searched. 
+Recursion made it easier to move through the hierarchy without manually keeping track of every node.
+One challenge was making sure the function searched both sides of the tree. 
+At first I only searched one branch, which meant some managers couldn’t be found. 
+Another problem was when the left or right spot was already taken. 
+I had to make sure the program didn’t overwrite someone and instead printed an error message. 
+I also had to think about what should happen if the manager name wasn’t in the tree at all.
+Trees are useful when data is organized in levels, like a company org chart, file system, or family tree. 
+Lists and dictionaries don’t show parent-child relationships very well, but trees do. 
+Trees also make it easier to print out the structure in a clear way and search through the hierarchy.
+"""
